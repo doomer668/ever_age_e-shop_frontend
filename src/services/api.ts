@@ -1,26 +1,43 @@
-import type { Product } from "../data/products";
+import { products as fallbackProducts, type Product } from "../data/products";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
+const USE_LOCAL_FALLBACK = import.meta.env.DEV;
 
 export const productApi = {
     async getAll(): Promise<Product[]> {
-        const response = await fetch(`${API_BASE_URL}/items/all`);
-        if (!response.ok) {
-            const error = await response.text();
-            console.error("API Error:", response.status, error);
-            throw new Error(`Failed to fetch products: ${response.status}`);
+        try {
+            const response = await fetch(`${API_BASE_URL}/items/all`);
+            if (!response.ok) {
+                const error = await response.text();
+                console.error("API Error:", response.status, error);
+                throw new Error(`Failed to fetch products: ${response.status}`);
+            }
+            return response.json();
+        } catch (error) {
+            if (!USE_LOCAL_FALLBACK) throw error;
+
+            console.warn("Using local product fallback:", error);
+            return fallbackProducts;
         }
-        return response.json();
     },
 
     async getById(id: string): Promise<Product> {
-        const response = await fetch(`${API_BASE_URL}/items/${id}`);
-        if (!response.ok) {
-            const error = await response.text();
-            console.error("API Error:", response.status, error);
-            throw new Error(`Product not found: ${response.status}`);
+        try {
+            const response = await fetch(`${API_BASE_URL}/items/${id}`);
+            if (!response.ok) {
+                const error = await response.text();
+                console.error("API Error:", response.status, error);
+                throw new Error(`Product not found: ${response.status}`);
+            }
+            return response.json();
+        } catch (error) {
+            if (!USE_LOCAL_FALLBACK) throw error;
+
+            const product = fallbackProducts.find((item) => item.uuid === id);
+            if (product) return product;
+
+            throw error;
         }
-        return response.json();
     },
 };
 
