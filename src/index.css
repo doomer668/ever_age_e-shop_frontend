@@ -14,6 +14,10 @@
   font-family: 'Kosugi', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html, body, #root {
   height: 100%;
   margin: 0;
@@ -25,7 +29,6 @@ html, body, #root {
 }
 
 body {
-  padding-top: var(--header-height);
   background: var(--color-bg);
   color: var(--color-text);
   font-family: inherit;

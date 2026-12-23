@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import "./Collaborations.css";
 
 type CollabItem = {
@@ -23,6 +24,14 @@ export const Collaborations: React.FC = () => {
   const [hovered, setHovered] = useState<string | null>(null);
   const [activeVideo, setActiveVideo] = useState(0);
 
+  const sectionRef = useScrollReveal<HTMLElement>({ preset: "fadeIn", duration: 1.2 });
+  const listRef = useScrollReveal<HTMLDivElement>({
+    preset: "slideLeft",
+    staggerSelector: ".collab-item",
+    stagger: 0.15,
+    delay: 0.3,
+  });
+
   useEffect(() => {
     const interval = setInterval(() => setActiveVideo((s) => (s + 1) % VIDEOS.length), 8000);
     return () => clearInterval(interval);
@@ -40,7 +49,7 @@ export const Collaborations: React.FC = () => {
   );
 
   return (
-    <section className="collabs-section" aria-label="Collaborations">
+    <section className="collabs-section" aria-label="Collaborations" ref={sectionRef}>
       <div className="collabs-video-wrap" aria-hidden>
         {VIDEOS.map((src, i) => (
           <video
@@ -58,7 +67,7 @@ export const Collaborations: React.FC = () => {
       </div>
 
       <div className="collabs-content">
-        <div className="collabs-center">
+        <div className="collabs-center" ref={listRef}>
           {COLLABS.map((c) => (
             <button
               key={c.id}

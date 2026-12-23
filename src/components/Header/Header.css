@@ -18,7 +18,7 @@
 
 /* состояние у вершины страницы (hero) */
 .app-header.transparent {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent);
+  background-color: transparent;
   border-bottom: none;
   box-shadow: none;
   color: #fff; /* светлый текст/иконки на геро-секции */
@@ -26,8 +26,7 @@
 
 /* состояние после скролла */
 .app-header.scrolled {
-  backdrop-filter: blur(10px);
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: #fff;
   border-bottom: 1px solid #e6e6e6;
   box-shadow: 0 6px 20px rgba(0,0,0,0.06);
   color: #111; /* тёмный текст/иконки после скролла */
@@ -76,7 +75,7 @@
   text-decoration: none;
   color: inherit;
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: 0;
   border: 1px solid transparent;
 }
 .app-header.scrolled .info-button { border-color: #ddd; color: #111;}
@@ -128,18 +127,18 @@
   overflow: auto;
   background: #fff;
   border: 1px solid #ddd;
-  border-radius: 8px;
+  border-radius: 0;
   box-shadow: 0 6px 20px rgba(0,0,0,0.08);
   padding: 8px;
 }
 
 /* строки в корзине */
 .cart-row { display:flex; gap:8px; align-items:center; padding:8px; border-bottom:1px solid #f3f3f3; }
-.cart-thumb { width:48px; height:48px; object-fit:cover; border-radius:4px; }
+.cart-thumb { width:48px; height:48px; object-fit:cover; border-radius: 0; }
 .cart-info { display:flex; flex-direction:column; gap:4px; }
 .cart-title { font-weight:600; font-size:14px; }
 .cart-meta { font-size:13px; color:#666; }
-.cart-remove { margin-left:auto; background:#ef5350; color:#fff; border:none; padding:6px 8px; border-radius:6px; cursor:pointer; }
+.cart-remove { margin-left:auto; background:#ef5350; color:#fff; border:none; padding:6px 8px; border-radius: 0; cursor:pointer; }
 .cart-empty { padding:16px; text-align:center; color:#666; }
 /* ...existing code... */
 
@@ -164,4 +163,9 @@
 .checkout-btn:hover {
   background-color: transparent;
   color: #ff4040;
+}
+
+/* phones: smaller logo so it doesn't crowd the INFO button */
+@media (max-width: 600px) {
+  .header-logo { height: 42px; }
 }

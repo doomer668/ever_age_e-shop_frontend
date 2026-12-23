@@ -9,7 +9,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 .collab-desc {
@@ -23,6 +23,6 @@
   padding: 8px 12px;
   background: #222;
   color: #fff;
-  border-radius: 6px;
+  border-radius: 0;
   text-decoration: none;
 }

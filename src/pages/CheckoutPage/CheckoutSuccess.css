@@ -11,7 +11,7 @@
   max-width: 600px;
   width: 100%;
   background: white;
-  border-radius: 16px;
+  border-radius: 0;
   padding: 48px 40px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
   text-align: center;
@@ -25,7 +25,7 @@
 .result-icon {
   width: 80px;
   height: 80px;
-  border-radius: 50%;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -71,7 +71,7 @@
   height: 48px;
   border: 4px solid rgba(0, 0, 0, 0.1);
   border-top-color: #667eea;
-  border-radius: 50%;
+  border-radius: 0;
   margin: 0 auto 20px;
   animation: spin 1s linear infinite;
 }
@@ -112,7 +112,7 @@
 /* Order Details */
 .order-details {
   background: #f7fafc;
-  border-radius: 12px;
+  border-radius: 0;
   padding: 24px;
   margin: 32px 0;
   text-align: left;
@@ -173,7 +173,7 @@
   align-items: center;
   padding: 12px;
   background: white;
-  border-radius: 8px;
+  border-radius: 0;
   margin-bottom: 8px;
 }
 
@@ -216,7 +216,7 @@
 .info-box {
   background: #edf2f7;
   border-left: 4px solid #667eea;
-  border-radius: 8px;
+  border-radius: 0;
   padding: 20px;
   text-align: left;
 }
@@ -247,7 +247,7 @@
 
 .result-actions button {
   padding: 14px 28px;
-  border-radius: 8px;
+  border-radius: 0;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;

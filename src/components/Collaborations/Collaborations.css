@@ -61,7 +61,7 @@
   height: 340px;
   background-size: cover;
   background-position: center;
-  border-radius: 12px;
+  border-radius: 0;
   opacity: 0;
   transition: opacity 280ms ease, transform 280ms ease, filter 280ms ease;
   z-index: 1;

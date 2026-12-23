@@ -24,17 +24,19 @@ export const Header: React.FC = () => {
   useEffect(() => {
     const hero = document.querySelector("#hero");
 
-    if (!hero || location.pathname.startsWith("/product")) {
+    // #root is the scroll container (see index.css), not the window
+    const scroller = document.getElementById("root");
+
+    // Pages without a hero always get the white header
+    if (!hero || !scroller) {
       setScrolled(true);
       return;
     }
 
-    const io = new IntersectionObserver(
-        ([entry]) => setScrolled(!entry.isIntersecting),
-        { root: null, threshold: 0.05 }
-    );
-    io.observe(hero);
-    return () => io.disconnect();
+    const onScroll = () => setScrolled(scroller.scrollTop > 10);
+    onScroll();
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+    return () => scroller.removeEventListener("scroll", onScroll);
   }, [location.pathname]);
 
   const handleCheckout = () => {

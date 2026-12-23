@@ -1,10 +1,12 @@
 import React from "react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import "./Footer.css";
 
 export const Footer: React.FC = () => {
   const year = new Date().getFullYear();
+  const ref = useScrollReveal<HTMLElement>({ preset: "fadeUp", delay: 0.1 });
   return (
-    <footer className="site-footer" role="contentinfo">
+    <footer className="site-footer" role="contentinfo" ref={ref}>
       <div className="footer-inner">
         <div className="footer-left">
           <div className="shop-name">EVER AGE</div>

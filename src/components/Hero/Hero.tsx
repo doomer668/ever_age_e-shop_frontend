@@ -18,7 +18,12 @@ export const Hero: React.FC = () => {
       console.error("Element with id 'products' not found.");
       return;
     }
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    // offsetTop ignores the reveal animation's shift, so the section lands right below the header
+    const headerHeight = document.querySelector<HTMLElement>(".app-header")?.offsetHeight ?? 0;
+    document.getElementById("root")?.scrollTo({
+      top: target.offsetTop - headerHeight,
+      behavior: "smooth",
+    });
   };
 
   return (
