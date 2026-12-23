@@ -10,12 +10,9 @@ export const ProductProvider = ({ children }: { children: ReactNode }) => {
   const [error, setError] = useState<string | null>(null);
   const [hasLoaded, setHasLoaded] = useState(false);
 
-  const loadProducts = () => {
-    if (hasLoaded || loading) return; // Не загружать повторно
-    
+  const fetchProducts = () => {
     setLoading(true);
-    setHasLoaded(true);
-    
+
     productApi
       .getAll()
       .then((data) => {
@@ -29,10 +26,22 @@ export const ProductProvider = ({ children }: { children: ReactNode }) => {
       .finally(() => setLoading(false));
   };
 
+  const loadProducts = () => {
+    if (hasLoaded || loading) return; // Не загружать повторно
+
+    setHasLoaded(true);
+    fetchProducts();
+  };
+
+  const retryLoadProducts = () => {
+    if (loading) return;
+    fetchProducts();
+  };
+
   const getProductById = (id: string) => products.find((p) => p.uuid === id);
 
   return (
-    <ProductContext.Provider value={{ products, loading, error, getProductById, loadProducts }}>
+    <ProductContext.Provider value={{ products, loading, error, getProductById, loadProducts, retryLoadProducts }}>
       {children}
     </ProductContext.Provider>
   );

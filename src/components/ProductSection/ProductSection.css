@@ -69,3 +69,19 @@
 }
 .product-name { font-weight: 600; color: #111; font-size: 0.98rem; }
 .product-price { font-size: 0.9rem; color: #111; font-weight: 700; }
+
+/* shown when the backend is unavailable */
+.products-error p { margin: 0 0 16px; }
+
+.products-retry {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 2px solid #ff4040;
+  background: transparent;
+  color: #ff4040;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.products-retry:hover:not(:disabled) { background: #ff4040; color: #fff; }
+.products-retry:disabled { opacity: 0.6; cursor: default; }

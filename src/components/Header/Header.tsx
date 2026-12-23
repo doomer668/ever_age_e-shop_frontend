@@ -78,7 +78,7 @@ export const Header: React.FC = () => {
                             <div className="cart-info">
                               <div className="cart-title">{it.title}</div>
                               <div className="cart-meta">
-                                <span>{it.qty} × {it.price.toFixed(2)} ₽</span>
+                                <span>{it.qty} × {it.price.toFixed(2)} CZK</span>
                               </div>
                             </div>
                             <button className="cart-remove" onClick={() => removeItem(it.id)}>Remove</button>

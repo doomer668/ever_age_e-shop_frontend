@@ -11,7 +11,7 @@ interface CollectionGroup {
 }
 
 export default function Collections() {
-  const { products } = useProducts();
+  const { products, error } = useProducts();
   const [activeCollection, setActiveCollection] = useState<string | null>(null);
 
   const titleRef = useScrollReveal<HTMLHeadingElement>({ preset: "fadeUp", delay: 0.1 });
@@ -37,6 +37,9 @@ export default function Collections() {
   const activeProducts = activeCollection
     ? products.filter((p: Product) => p.collection === activeCollection)
     : [];
+
+  // The products section below shows the error; an empty Collections block would only look broken
+  if (error) return null;
 
   return (
     <section className="collections-section" aria-label="Collections">
@@ -72,7 +75,7 @@ export default function Collections() {
                   alt=""
                 />
                 <span className="collection-product-name">{p.name}</span>
-                <span className="collection-product-price">{Number(p.price).toFixed(2)} ₽</span>
+                <span className="collection-product-price">{Number(p.price).toFixed(2)} CZK</span>
               </Link>
             ))}
           </div>

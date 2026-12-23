@@ -541,7 +541,7 @@ const CheckoutPage: React.FC = () => {
               <img src={item.image ?? "/placeholder.png"} alt={item.title} className="cart-item-image" />
               <div className="cart-item-info">
                 <h3>{item.title}</h3>
-                <p>Price: {item.price} ₽</p>
+                <p>Price: {item.price} CZK</p>
 
                 <div className="cart-item-controls">
                   <button
@@ -597,15 +597,15 @@ const CheckoutPage: React.FC = () => {
           </div>
           <div className="total-row">
             <span>Subtotal:</span>
-            <span>{itemsTotal.toFixed(2)} ₽</span>
+            <span>{itemsTotal.toFixed(2)} CZK</span>
           </div>
           <div className="total-row">
             <span>Shipping:</span>
-            <span>{shippingCost.toFixed(2)} ₽</span>
+            <span>{shippingCost.toFixed(2)} CZK</span>
           </div>
           <div className="total-row total-amount">
             <strong>Total to pay:</strong>
-            <strong>{total.toFixed(2)} ₽</strong>
+            <strong>{total.toFixed(2)} CZK</strong>
           </div>
         </div>
       </div>

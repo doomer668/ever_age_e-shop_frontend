@@ -108,7 +108,7 @@ const OrderTrackingPage: React.FC = () => {
           </div>
           <div className="info-card">
             <h3>Total Amount</h3>
-            <p>{order.totalAmount.toFixed(2)} ₽</p>
+            <p>{order.totalAmount.toFixed(2)} CZK</p>
           </div>
           <div className="info-card">
             <h3>Email</h3>
@@ -126,14 +126,14 @@ const OrderTrackingPage: React.FC = () => {
                   <span className="item-quantity">Qty: {item.quantity}</span>
                 </div>
                 <div className="item-price">
-                  {(item.price * item.quantity).toFixed(2)} ₽
+                  {(item.price * item.quantity).toFixed(2)} CZK
                 </div>
               </div>
             ))}
           </div>
           <div className="total-row">
             <span>Total:</span>
-            <span className="total-amount">{order.totalAmount.toFixed(2)} ₽</span>
+            <span className="total-amount">{order.totalAmount.toFixed(2)} CZK</span>
           </div>
         </div>
 

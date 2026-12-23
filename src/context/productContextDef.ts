@@ -7,6 +7,8 @@ export type ProductContextType = {
   error: string | null;
   getProductById: (id: string) => Product | undefined;
   loadProducts: () => void;
+  /** Request the products again after a failed load */
+  retryLoadProducts: () => void;
 };
 
 export const ProductContext = createContext<ProductContextType | undefined>(undefined);
